@@ -61,3 +61,15 @@ src/assets/env.js
 
 # Per-machine Claude Code settings
 .claude/settings.local.json
+
+# From angular-ai-template: secrets, editor files, and the caches its tools write.
+!.vscode/mcp.json
+.nx/
+__screenshots__/
+.env.*
+.mcp.json.local
+*.pem
+*.key
+._*
+# Keep the example env file tracked.
+!.env.example
