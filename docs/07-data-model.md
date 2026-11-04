@@ -22,7 +22,7 @@ Ciclo: not started → playing → paused → playing; completed y wishlist tien
 
 El schema seed (`neon/schema.sql`) arranca `users`, `games`, `game_status`. El cliente evoluciona el contrato (tags, sesiones, plataformas) con scripts `db:migrate` / `db:add-tags` y refresh del Data API schema.
 
-Todas las lecturas de biblioteca van con `user_id` del JWT.
+Cada fila de `games` y `play_sessions` lleva el `user_id` de su jugador, y las políticas RLS de `neon/12_row_level_security.sql` hacen que la Data API solo lea y cambie las filas del `sub` del JWT. Plataformas, compañías y directores son catálogos compartidos: cualquier jugador los lee y añade nombres, pero nadie los renombra ni los borra desde el navegador.
 
 ## Local
 
