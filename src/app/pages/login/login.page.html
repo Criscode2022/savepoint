@@ -38,7 +38,7 @@
                   [class.field-invalid]="isInvalid('username')"
                   lines="none"
                 >
-                  <ion-icon name="person-outline" slot="start"></ion-icon>
+                  <ion-icon aria-hidden="true" name="person-outline" slot="start"></ion-icon>
                   <ion-input
                     formControlName="username"
                   aria-label="Username"
@@ -69,7 +69,7 @@
                 [class.field-invalid]="isInvalid('email')"
                 lines="none"
               >
-                <ion-icon name="mail-outline" slot="start"></ion-icon>
+                <ion-icon aria-hidden="true" name="mail-outline" slot="start"></ion-icon>
                 <ion-input
                   formControlName="email"
                   aria-label="Email address"
@@ -91,7 +91,7 @@
                 [class.field-invalid]="isInvalid('password')"
                 lines="none"
               >
-                <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+                <ion-icon aria-hidden="true" name="lock-closed-outline" slot="start"></ion-icon>
                 <ion-input
                   formControlName="password"
                   aria-label="Password"
@@ -113,7 +113,7 @@
                     showPassword() ? 'Hide password' : 'Show password'
                   "
                 >
-                  <ion-icon
+                  <ion-icon aria-hidden="true"
                     [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'"
                   ></ion-icon>
                 </button>
@@ -160,7 +160,7 @@
                   "
                   lines="none"
                 >
-                  <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+                  <ion-icon aria-hidden="true" name="lock-closed-outline" slot="start"></ion-icon>
                   <ion-input
                     formControlName="confirmPassword"
                   aria-label="Confirm password"
@@ -182,7 +182,7 @@
                         : 'Show confirm password'
                     "
                   >
-                    <ion-icon
+                    <ion-icon aria-hidden="true"
                       [name]="
                         showConfirmPassword()
                           ? 'eye-off-outline'
@@ -201,7 +201,7 @@
 
             @if (errorMessage(); as error) {
               <div class="auth-alert" role="alert">
-                <ion-icon name="alert-circle-outline"></ion-icon>
+                <ion-icon aria-hidden="true" name="alert-circle-outline"></ion-icon>
                 <span>{{ error }}</span>
               </div>
             }
@@ -219,7 +219,7 @@
                 }}
               } @else {
                 {{ isRegisterMode() ? "Create account" : "Sign in" }}
-                <ion-icon name="arrow-forward" slot="end"></ion-icon>
+                <ion-icon aria-hidden="true" name="arrow-forward" slot="end"></ion-icon>
               }
             </ion-button>
 
