@@ -38,6 +38,16 @@ describe('wishlist release countdown', () => {
     expect(countdown.isReleased).toBe(false);
   });
 
+  it('is out when only a past year is known', () => {
+    const release = { releaseYear: 2024 };
+    expect(formatReleaseCountdown(release, now)).toMatchObject({
+      label: 'Out now',
+      isReleased: true,
+      isUnknown: false,
+    });
+    expect(canAddWishlistToLibrary(release, now)).toBe(true);
+  });
+
   it('says the date is unknown without a date, or with one it cannot read', () => {
     for (const release of [{}, { releaseDate: 'soon' }]) {
       expect(formatReleaseCountdown(release, now)).toMatchObject({

@@ -227,6 +227,31 @@ describe('GameService', () => {
       expect(service.games()[0].status).toBe('not_started');
     });
 
+    it('moves a wishlist game to the backlog when only a past release year is known', async () => {
+      await load(row({ status: 'wishlist', rating: null, release_date: null, release_year: 2020 }));
+      const game = await firstValueFrom(service.cycleStatus('g1'));
+      expect(game.status).toBe('not_started');
+    });
+
+    it('opens one play session when a game starts, and closes it when it pauses', async () => {
+      await load(row({ status: 'not_started' }));
+      await firstValueFrom(service.cycleStatus('g1'));
+      expect(db.inserts.map(({ table }) => table)).toEqual(['play_sessions']);
+
+      await firstValueFrom(service.cycleStatus('g1'));
+      const closed = db.updates.filter(({ table }) => table === 'play_sessions');
+      expect(closed).toHaveLength(1);
+      expect(closed[0].data['ended_at']).toEqual(expect.any(String));
+      expect(db.inserts).toHaveLength(1);
+    });
+
+    it('opens one play session for a game opened by its address, before the library loads', async () => {
+      db.tables['games'] = [row({ status: 'not_started' })];
+      const game = await firstValueFrom(service.getGameById('g1'));
+      await firstValueFrom(service.setStatus('g1', 'playing', game));
+      expect(db.inserts.map(({ table }) => table)).toEqual(['play_sessions']);
+    });
+
     it('never sends a library game back to the wishlist', async () => {
       await load(row());
       await expect(firstValueFrom(service.setStatus('g1', 'wishlist'))).rejects.toThrow(

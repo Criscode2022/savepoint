@@ -14,10 +14,7 @@ export function getReleaseTarget(game: Pick<Game, 'releaseDate' | 'releaseYear'>
   }
 
   if (game.releaseYear) {
-    const now = new Date();
-    if (game.releaseYear >= now.getFullYear()) {
-      return new Date(game.releaseYear, 0, 1);
-    }
+    return new Date(game.releaseYear, 0, 1);
   }
 
   return null;

@@ -58,7 +58,7 @@ npm start                 # http://localhost:4200
 ```bash
 npm run lint
 npm run typecheck         # the app and its tests
-npm test                  # 48 tests, no browser and no Neon needed
+npm test                  # 52 tests, no browser and no Neon needed
 npm run build             # production build, in dist/videogames-library/browser
 ```
 

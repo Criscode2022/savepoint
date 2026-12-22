@@ -431,7 +431,12 @@ export class GameService {
     );
   }
 
-  public updateGame(id: string, game: UpdateGameRequest): Observable<Game> {
+  /** `existing` is the game before the change, for callers that hold one the cache may not have. */
+  public updateGame(
+    id: string,
+    game: UpdateGameRequest,
+    existing = this.findGame(id),
+  ): Observable<Game> {
     const currentUser = this.authService.user();
     if (!currentUser) {
       return throwError(() => new Error("User not authenticated"));
@@ -454,7 +459,6 @@ export class GameService {
     if (game.tags !== undefined) {
       data["tags"] = normalizeTags(game.tags);
     }
-    const existing = this.findGame(id);
     const nextStatus = game.status ?? existing?.status;
 
     if (!canRateGame(nextStatus)) {
@@ -655,17 +659,8 @@ export class GameService {
       update.completedAt = null;
     }
 
-    return this.updateGame(game.id, update).pipe(
-      switchMap((updatedGame) => {
-        if (statusChangeClearsPlayHistory(previousStatus, status)) {
-          return of(updatedGame);
-        }
-
-        return this.syncPlaySession(updatedGame, status).pipe(
-          map(() => updatedGame),
-        );
-      }),
-    );
+    // updateGame also records the play session.
+    return this.updateGame(game.id, update, game);
   }
 
   public setCompleted(id: string, completed: boolean): Observable<Game> {

@@ -6,11 +6,11 @@ title: Testing · integración
 
 ## El servicio de juegos
 
-`game.service.spec.ts` (14 tests) usa el `GameService` real con una base de datos falsa que guarda las filas en memoria y apunta lo que se le pide. Comprueba:
+`game.service.spec.ts` (17 tests) usa el `GameService` real con una base de datos falsa que guarda las filas en memoria y apunta lo que se le pide. Comprueba:
 
 - **Lectura:** la fila en `snake_case` se convierte en un juego con su plataforma, estudio y director; la nota, que Postgres manda como texto, llega como número; lo que falta sale como «Unknown» o lista vacía.
 - **Escritura:** lo que se rellena en el formulario se guarda limpio y a nombre del jugador, y un juego de la wishlist nunca lleva nota.
-- **Reglas:** no se puede empezar un juego antes de su lanzamiento, ni devolver uno de la biblioteca a la wishlist; volver a empezar borra fechas, horas y sesiones.
+- **Reglas:** no se puede empezar un juego antes de su lanzamiento, ni devolver uno de la biblioteca a la wishlist; empezar a jugar abre una sola sesión y pausar la cierra; volver a empezar borra fechas, horas y sesiones.
 
 ## La base de datos
 
