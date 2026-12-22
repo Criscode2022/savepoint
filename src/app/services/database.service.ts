@@ -195,7 +195,7 @@ export class DatabaseService {
     table: string,
     id: string,
     data: Record<string, unknown>,
-    idColumn: string = "id",
+    idColumn = "id",
   ): Observable<T | undefined> {
     return from(
       firstValueFrom(this.update<T>(table, { [idColumn]: id }, data)).then(
@@ -228,7 +228,7 @@ export class DatabaseService {
   public deleteById(
     table: string,
     id: string,
-    idColumn: string = "id",
+    idColumn = "id",
   ): Observable<boolean> {
     return from(
       firstValueFrom(this.delete(table, { [idColumn]: id })).then(

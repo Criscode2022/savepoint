@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from "@angular/core";
 import { Router } from "@angular/router";
-import { authClient } from "../../lib/auth";
+import { AuthSessionData, authClient } from "../../lib/auth";
 import {
   AuthUser,
   LoginCredentials,
@@ -118,7 +118,7 @@ export class AuthService {
   /**
    * Extract token from response data (handles multiple formats)
    */
-  private extractToken(data: any): string | null {
+  private extractToken(data: AuthSessionData | null): string | null {
     if (!data) return null;
 
     // Try session object first
@@ -141,7 +141,7 @@ export class AuthService {
   /**
    * Check if response has valid session (handles multiple formats)
    */
-  private hasValidSession(data: any): boolean {
+  private hasValidSession(data: AuthSessionData | null): boolean {
     if (!data) return false;
     // Check if we have user data (required)
     if (!data.user) return false;

@@ -47,9 +47,10 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       console.error('HTTP Error:', error);
       
       // Return error with formatted message
-      const enhancedError = new Error(errorMessage);
-      (enhancedError as any).status = error.status;
-      (enhancedError as any).originalError = error;
+      const enhancedError = Object.assign(new Error(errorMessage), {
+        status: error.status,
+        originalError: error,
+      });
       
       return throwError(() => enhancedError);
     })

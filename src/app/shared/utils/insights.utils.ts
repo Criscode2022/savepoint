@@ -99,7 +99,7 @@ function computeStreaks(sortedDays: string[]): {
 }
 
 function topBuckets(
-  entries: Array<{ label: string; hours: number }>,
+  entries: { label: string; hours: number }[],
   limit = 6,
 ): InsightBucket[] {
   const map = new Map<string, InsightBucket>();

@@ -171,7 +171,7 @@ export class RecommendationsService {
   private topEntries(
     map: Map<string, number>,
     limit: number,
-  ): Array<{ name: string; weight: number }> {
+  ): { name: string; weight: number }[] {
     return [...map.entries()]
       .map(([name, weight]) => ({ name, weight }))
       .sort((a, b) => b.weight - a.weight)
@@ -347,7 +347,11 @@ export class RecommendationsService {
     return [...byId.values()]
       .sort((a, b) => b.score - a.score)
       .slice(0, 24)
-      .map(({ score: _score, ...rest }) => rest);
+      .map((scored) => {
+        const item: GameRecommendation & { score?: number } = { ...scored };
+        delete item.score;
+        return item;
+      });
   }
 
   private normalizeTitle(title: string): string {

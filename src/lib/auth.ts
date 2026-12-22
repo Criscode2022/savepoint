@@ -62,20 +62,17 @@ export const authClient = {
       // Prefer JSON but gracefully fall back to text.
       const contentType = response.headers.get("content-type") || "";
       if (contentType.includes("application/json")) {
-        const data = (await response.json()) as
-          | AuthSessionData
-          | Record<string, unknown>;
-        const anyData = data as any;
+        const data = (await response.json()) as AuthSessionData | null;
         const token =
-          anyData?.token ||
-          anyData?.access_token ||
-          anyData?.accessToken ||
-          anyData?.data?.token ||
-          anyData?.data?.access_token ||
-          anyData?.data?.accessToken ||
-          anyData?.session?.token ||
-          anyData?.session?.access_token ||
-          anyData?.session?.accessToken ||
+          data?.token ||
+          data?.access_token ||
+          data?.accessToken ||
+          data?.data?.token ||
+          data?.data?.access_token ||
+          data?.data?.accessToken ||
+          data?.session?.token ||
+          data?.session?.access_token ||
+          data?.session?.accessToken ||
           null;
 
         if (token) {

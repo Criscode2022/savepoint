@@ -65,14 +65,14 @@ interface RawgGameListItem {
   rating?: number;
   metacritic?: number | null;
   released?: string | null;
-  genres?: Array<{ name: string; slug: string }>;
-  platforms?: Array<{ platform: { name: string; slug: string } }>;
-  short_screenshots?: Array<{ id: number; image: string }>;
+  genres?: { name: string; slug: string }[];
+  platforms?: { platform: { name: string; slug: string } }[];
+  short_screenshots?: { id: number; image: string }[];
   description_raw?: string | null;
   description?: string | null;
-  developers?: Array<{ name: string }>;
-  publishers?: Array<{ name: string }>;
-  tags?: Array<{ name: string }>;
+  developers?: { name: string }[];
+  publishers?: { name: string }[];
+  tags?: { name: string }[];
   website?: string | null;
   playtime?: number | null;
 }
@@ -217,14 +217,14 @@ export class RawgService {
   /** Map RAWG platform label → local library platform id when possible. */
   public matchPlatformId(
     rawgPlatforms: string[],
-    libraryPlatforms: Array<{ id: string; name: string }>,
+    libraryPlatforms: { id: string; name: string }[],
   ): string | null {
     if (!rawgPlatforms.length || !libraryPlatforms.length) return null;
 
     const normalize = (s: string) =>
       s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-    const aliases: Array<{ idHint: string; patterns: string[] }> = [
+    const aliases: { idHint: string; patterns: string[] }[] = [
       { idHint: 'ps5', patterns: ['playstation 5', 'ps5'] },
       { idHint: 'ps4', patterns: ['playstation 4', 'ps4'] },
       { idHint: 'xbox-series', patterns: ['xbox series', 'xbox series x', 'xbox series s'] },

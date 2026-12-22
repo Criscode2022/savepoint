@@ -165,10 +165,8 @@ export class GameService {
     });
   }
 
-  private mapGameFromDb(g: HydratedDbGame | any): Game {
-    const platform = g.platform as DbPlatform | undefined;
-    const developer = g.developer as DbCompany | undefined;
-    const director = g.director as DbDirector | undefined;
+  private mapGameFromDb(g: HydratedDbGame): Game {
+    const { platform, developer, director } = g;
     const status = deriveGameStatus(g);
 
     return {
@@ -439,7 +437,7 @@ export class GameService {
       return throwError(() => new Error("User not authenticated"));
     }
 
-    const data: Record<string, any> = {};
+    const data: Record<string, unknown> = {};
     if (game.title !== undefined) data["title"] = game.title;
     if (game.description !== undefined) data["description"] = game.description;
     if (game.coverImage !== undefined) {
@@ -728,7 +726,7 @@ export class GameService {
     id: string,
     status: GamePlayStatus,
     request: UpdateGameRequest,
-    data: Record<string, any>,
+    data: Record<string, unknown>,
   ): void {
     const existing = this.findGame(id);
     const now = new Date().toISOString();
@@ -847,8 +845,9 @@ export class GameService {
     );
   }
 
-  private handleError(error: any, defaultMessage: string): Observable<never> {
-    const message = error?.message || defaultMessage;
+  private handleError(error: unknown, defaultMessage: string): Observable<never> {
+    const message =
+      (error as { message?: string } | null)?.message || defaultMessage;
     return throwError(() => new Error(message));
   }
 
@@ -971,7 +970,6 @@ function firstValueFrom<T>(obs: Observable<T>): Promise<T> {
     obs.subscribe({
       next: resolve,
       error: reject,
-      complete: () => {},
     });
   });
 }

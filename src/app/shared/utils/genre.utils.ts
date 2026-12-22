@@ -14,7 +14,7 @@ export function normalizeGenres(
 }
 
 export function collectUniqueGenres(
-  rows: Array<{ genre?: string | string[] | null }>,
+  rows: { genre?: string | string[] | null }[],
 ): string[] {
   return [
     ...new Set(rows.flatMap((row) => normalizeGenres(row.genre))),

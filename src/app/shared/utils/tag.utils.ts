@@ -29,7 +29,7 @@ export function normalizeTags(
 }
 
 export function collectUniqueTags(
-  rows: Array<{ tags?: string[] | null }>,
+  rows: { tags?: string[] | null }[],
 ): string[] {
   return [
     ...new Set(rows.flatMap((row) => normalizeTags(row.tags))),

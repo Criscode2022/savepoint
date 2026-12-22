@@ -26,7 +26,7 @@ export interface ImportParseResult {
 }
 
 const STATUS_FROM_LABEL = Object.fromEntries(
-  (Object.entries(GAME_STATUS_LABELS) as Array<[GamePlayStatus, string]>).map(
+  (Object.entries(GAME_STATUS_LABELS) as [GamePlayStatus, string][]).map(
     ([status, label]) => [label.toLowerCase(), status],
   ),
 ) as Record<string, GamePlayStatus>;

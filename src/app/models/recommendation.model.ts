@@ -18,9 +18,9 @@ export interface GameRecommendation {
 }
 
 export interface TasteProfile {
-  topGenres: Array<{ name: string; weight: number }>;
-  topPlatforms: Array<{ name: string; weight: number }>;
-  topDevelopers: Array<{ name: string; weight: number }>;
+  topGenres: { name: string; weight: number }[];
+  topPlatforms: { name: string; weight: number }[];
+  topDevelopers: { name: string; weight: number }[];
   seedTitles: string[];
   libraryTitleKeys: Set<string>;
 }
