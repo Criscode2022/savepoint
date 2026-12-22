@@ -61,6 +61,6 @@ DROP POLICY IF EXISTS directors_add ON directors;
 CREATE POLICY directors_add ON directors FOR INSERT TO authenticated
   WITH CHECK (length(btrim(name)) > 0);
 
--- game_status is the old table from schema.sql. The app doesn't use it, and it has
--- no policies, so the Data API can't reach it.
-ALTER TABLE game_status ENABLE ROW LEVEL SECURITY;
+-- game_status is the old table from schema.sql, so only the original database has it.
+-- The app doesn't use it, and it has no policies, so the Data API can't reach it.
+ALTER TABLE IF EXISTS game_status ENABLE ROW LEVEL SECURITY;
