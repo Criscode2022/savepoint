@@ -30,7 +30,7 @@ Con la biblioteca vacía, la ficha y la edición se saltan y quedan marcadas com
 
 ## El informe
 
-Todo queda en `.browser-check/`: las capturas y `report.json` con cada paso, su URL y su resultado. El script escucha la consola y los errores de página durante todo el recorrido; un solo `console.error` o una excepción sin capturar marcan el informe como fallido aunque todos los pasos hayan pasado.
+Todo queda en `tmp/browser-check/`, que git ignora porque las capturas enseñan el email de la cuenta: las imágenes y `report.json` con cada paso, su URL y su resultado. El script escucha la consola y los errores de página durante todo el recorrido; un solo `console.error` o una excepción sin capturar marcan el informe como fallido aunque todos los pasos hayan pasado.
 
 ## Lo que no hace
 

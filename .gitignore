@@ -38,6 +38,9 @@ yarn-error.log
 testem.log
 /typings
 
+# Old output of scripts/browser-check.mjs, which now writes to /tmp. Its screenshots can show an email address.
+/.browser-check/
+
 # System files
 .DS_Store
 Thumbs.db

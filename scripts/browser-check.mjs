@@ -10,7 +10,8 @@ if (!EMAIL || !PASSWORD) {
   console.error('Set BROWSER_CHECK_EMAIL and BROWSER_CHECK_PASSWORD to a Savepoint account.');
   process.exit(1);
 }
-const OUT = path.join(process.cwd(), '.browser-check');
+// The screenshots show the account's email address, so they stay in a gitignored folder.
+const OUT = path.join(process.cwd(), 'tmp', 'browser-check');
 
 const routes = [
   { name: 'login', path: '/login', auth: false },
