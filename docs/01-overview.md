@@ -18,7 +18,7 @@ No es un monorepo Nest: un solo paquete Angular, equivalente a Presencia. El “
 
 | Capa | Tecnología |
 |------|------------|
-| Web | Angular 19, Ionic 8, Tailwind 4, standalone components |
+| Web | Angular 20, Ionic 8, Tailwind 4, standalone components |
 | Auth | Neon Auth (email/password, cookie + JWT fallback iOS) |
 | Datos | Neon Data API (PostgREST) vía `DatabaseService` |
 | Extra | RAWG API (búsqueda de portadas + recomendaciones, **sin IA**) |

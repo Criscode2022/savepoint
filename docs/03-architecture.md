@@ -7,7 +7,7 @@ title: Arquitectura
 ## Diagrama lógico
 
 ```
-Browser / PWA Ionic (Angular 19)
+Browser / PWA Ionic (Angular 20)
     │  sesión: Neon Auth cookie + JWT fallback
     │  datos: HTTP Data API (PostgREST)
     ▼

@@ -24,6 +24,6 @@ Cyberpunk contenido: Orbitron solo en marca; Inter en UI; glow en hover/foco. Re
 
 SPA + rewrite encajan en `netlify.toml` sin función. Task Cloud necesita Vercel por Nest.
 
-## Angular 19 + Ionic 8 + Zone
+## Angular 20 + Ionic 8, sin Zone
 
-Ionic 8 sigue pidiendo `zone.js`. No se fuerza zoneless ni Signal Forms de v21 (el techo de Task Cloud / Presencia).
+Ionic 8 [admite Angular hasta la 20](https://ionicframework.com/docs/reference/support); la 21 y la 22 piden Ionic 9. La app corre sin `zone.js`: los signals dicen qué repintar. No usa Signal Forms, que llegan con Angular 21. TypeScript se queda en la 5.8, porque los tipos de Ionic 8 no compilan con la 5.9.

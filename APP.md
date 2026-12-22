@@ -9,7 +9,8 @@ Savepoint (formerly GameVault) is a personal video-game library manager. People 
 ## Decisions
 
 - The app type is `ionic-pwa`: an Ionic 8 web app with a manifest in `src/assets/manifest.webmanifest`. It does not register a service worker yet. Don't add one, or Capacitor, unless the user asks, and skip the service-worker check of the `ionic-pwa` skill until then.
-- The app is on Angular 19, not 22. AGENTS.md and PROJECT.md describe Angular 20 and later: use only the APIs the installed version has (no Signal Forms), and don't upgrade Angular unless the user asks.
+- The app is on Angular 20, not 22 (2026-12-22). [Ionic 8 supports Angular up to 20](https://ionicframework.com/docs/reference/support); 21 and 22 need Ionic 9 first. AGENTS.md and PROJECT.md describe later versions too: use only the APIs the installed version has (no Signal Forms), and don't upgrade Angular or Ionic to another major unless the user asks.
+- TypeScript stays on 5.8. Ionic 8's types don't compile with 5.9, because both declare `autocorrect` on inputs.
 - Screens use Ionic components and Tailwind 4. Spartan UI and `ai-elements` are not installed, so PROJECT.md's rules for them don't apply here. Theme tokens are in `src/theme/variables.scss` (the Ionic palette in `src/global.scss`), and shared UI primitives in `src/app/shared/styles/app-controls.scss`.
 - The brand name lives in `src/app/shared/brand.ts`; collection definitions in `src/app/shared/library-collections.ts`.
 - Read `PRODUCT.md` and `DESIGN.md` before any UI work; `.impeccable/design.json` adds shadows, motion and component snippets for the live panel. The register is product (tool UI, Steam and GOG density); the identity is deep navy and Savepoint blue, with a light save-point voice and AAA text contrast.

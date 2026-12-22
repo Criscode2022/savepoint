@@ -22,7 +22,7 @@ A personal library for the video games you own, play and want. It keeps status, 
 ## How it works
 
 ```
-Browser (Angular 19 + Ionic 8)
+Browser (Angular 20 + Ionic 8)
     │
     ├─► Neon Auth          sign-up, sign-in, session
     │
@@ -68,7 +68,7 @@ No test opens the screens. A Playwright script, [`scripts/browser-check.mjs`](sc
 
 ## Stack
 
-Angular 19 (standalone components, signals) · Ionic 8 · Tailwind CSS 4 · Neon Auth, Data API and Postgres
+Angular 20 (zoneless, standalone components, signals) · Ionic 8 · Tailwind CSS 4 · Neon Auth, Data API and Postgres
 
 ## Documentation
 
