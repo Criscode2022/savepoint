@@ -57,3 +57,6 @@ jobs:
       # Angular's strict template checks run here.
       - name: Build
         run: npm run build
+
+      - name: Check the addresses in the built page
+        run: npm run check:build

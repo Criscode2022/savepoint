@@ -4,7 +4,7 @@ title: Testing · CI
 
 # Testing · CI
 
-[`.github/workflows/ci.yml`](https://github.com/Criscode2022/savepoint/actions/workflows/ci.yml) corre en cada push y en cada pull request a `main`. En orden: `npm ci`, el lint, los tipos, los 48 tests y el build de producción.
+[`.github/workflows/ci.yml`](https://github.com/Criscode2022/savepoint/actions/workflows/ci.yml) corre en cada push y en cada pull request a `main`. En orden: `npm ci`, el lint, los tipos, los 52 tests y el build de producción. Al final, `npm run check:build` comprueba que la página generada carga sus scripts desde direcciones absolutas: Cloudflare las copia en una cabecera que ignora `<base href>`.
 
 No usa secretos. `DATABASE_URL`, `NEON_AUTH_URL` y `RAWG_API_KEY` van vacías, así que nada llega a Neon: los ficheros SQL se prueban en PGlite.
 

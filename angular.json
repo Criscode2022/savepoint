@@ -26,6 +26,7 @@
           "options": {
             "outputPath": "dist/videogames-library",
             "index": "src/index.html",
+            "deployUrl": "/",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
