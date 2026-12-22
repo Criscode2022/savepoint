@@ -1,0 +1,59 @@
+name: CI
+
+# Lint, typecheck, tests and build on every push. DATABASE_URL and NEON_AUTH_URL are empty, so
+# nothing here reaches Neon: the SQL files run on PGlite, an in-memory Postgres. No secret is needed.
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DATABASE_URL: ''
+  NEON_AUTH_URL: ''
+  RAWG_API_KEY: ''
+  NG_CLI_ANALYTICS: 'false'
+
+jobs:
+  checks:
+    name: Lint, typecheck, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Writes src/environments/, which is not in git and which the next steps import.
+      - name: Generate the environment files
+        run: npm run set-env
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck the app and its tests
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      # Angular's strict template checks run here.
+      - name: Build
+        run: npm run build
