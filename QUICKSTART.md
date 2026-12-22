@@ -13,6 +13,7 @@ Open http://localhost:4200
 - `npm start` - Start dev server
 - `npm run build` - Production build
 - `npm run lint` - Run linter
+- `npm test` - Run the tests
 
 ## Database
 

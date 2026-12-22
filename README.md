@@ -1,5 +1,7 @@
 # Savepoint
 
+[![CI](https://github.com/Criscode2022/savepoint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Criscode2022/savepoint/actions/workflows/ci.yml)
+
 A personal library for the video games you own, play and want. It keeps status, playtime, ratings and tags in one place, and finds any game from the keyboard. It is built for people with a backlog too long for a spreadsheet.
 
 **[Live demo](https://savepoint.cristiancode.dev)** (free account needed) · **[Case study](https://cristiancode.dev/featured/savepoint)** · **[Documentation](https://cristiancode.dev/featured/savepoint/docs)**
@@ -40,7 +42,7 @@ There is no server of its own: the app is static files, and the browser talks to
 You need Node 24 and a [Neon](https://neon.tech) project.
 
 1. In the Neon Console, enable **Neon Auth** and the **Data API** for your branch, with the default grants for signed-in users.
-2. In the SQL Editor, run the files `neon/01_create_tables.sql` to `neon/12_row_level_security.sql` in order. Before running the last one, delete its final statement (`ALTER TABLE game_status …`): that table exists only in the original database. Don't skip the rest of the file, because it protects each player's data. Then refresh the schema cache on the Data API page.
+2. In the SQL Editor, run the files `neon/01_create_tables.sql` to `neon/12_row_level_security.sql` in order. Don't skip the last one, because it protects each player's data. Then refresh the schema cache on the Data API page.
 3. Copy the settings, fill in `NEON_AUTH_URL` and `DATABASE_URL` (the Data API address, not a connection string), and start the app:
 
 ```bash
@@ -54,11 +56,15 @@ npm start                 # http://localhost:4200
 ## Checks
 
 ```bash
+npm run lint
+npm run typecheck         # the app and its tests
+npm test                  # 48 tests, no browser and no Neon needed
 npm run build             # production build, in dist/videogames-library/browser
-npm run lint              # reports 32 known errors today
 ```
 
-There are no unit tests yet, and no test workflow. A Playwright script, [`scripts/browser-check.mjs`](scripts/browser-check.mjs), signs in and walks through the main screens. It needs the app running and a Savepoint account, so use one made for testing. The [testing notes](docs/12-testing.md) (in Spanish) say what is covered and what isn't.
+The tests cover the rules a player would notice (collections, filters, the release countdown, imports) and how database rows become games. They also run every file in `neon/` on an in-memory Postgres and check that two players can't reach each other's games. [GitHub Actions](.github/workflows/ci.yml) runs all four commands on every push.
+
+No test opens the screens. A Playwright script, [`scripts/browser-check.mjs`](scripts/browser-check.mjs), signs in and walks through the main screens. It needs the app running and a Savepoint account, so use one made for testing. The [testing notes](docs/12-testing.md) (in Spanish) say what is covered and what isn't.
 
 ## Stack
 

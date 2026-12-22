@@ -4,23 +4,22 @@ title: Testing · unitarios
 
 # Testing · unitarios
 
-No hay tests unitarios ni un runner configurado: `angular.json` no tiene target `test` y el proyecto no instala Karma, Jasmine ni Vitest.
+Las reglas de Savepoint son funciones puras que no tocan Neon ni la red, así que se prueban en Node, sin navegador. Cada test está junto al fichero que prueba.
 
-## Por dónde empezar
+| Fichero                              | Qué fija                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `library-collections.spec.ts`        | Cada juego cae en una sola colección de estado. Uno de la wishlist no cuenta en la biblioteca, aunque tenga nota u horas. Una nota de 0 es una nota |
+| `game-filters.utils.spec.ts`         | La búsqueda ignora mayúsculas; plataforma, año, estudio, género y etiqueta se combinan        |
+| `game-sort.utils.spec.ts`            | Los juegos sin nota o sin jugar van al final en los dos sentidos; «Portal 2» va antes que «Portal 10» |
+| `release-countdown.spec.ts`          | El texto de la cuenta atrás, y que un juego sale a las 00:00 de su día, ni un minuto antes    |
+| `library-import.utils.spec.ts`       | Los dos formatos de exportación se vuelven a leer, y una fila mala no tira el resto           |
 
-`src/app/shared/utils/` reúne funciones puras que no tocan Neon ni la red y deciden cosas que el usuario ve. Son las candidatas naturales:
+`src/testing/make-game.ts` crea un juego de ejemplo; cada test escribe solo los campos que le importan.
 
-| Fichero                    | Qué decide                                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `rating.utils.ts`          | La nota va de 0 a 10 en pasos de 0,5 (`clampRating`, `isValidRating`) y qué estados se pueden valorar (`canRateGame`) |
-| `game-status.utils.ts`     | El siguiente estado de un juego (`getNextStatus`), el aviso al cambiarlo y si el cambio borra el historial de partidas |
-| `release-countdown.ts`     | La fecha de lanzamiento a partir de `releaseDate` o `releaseYear`, el texto de la cuenta atrás y cuándo un juego de la wishlist puede pasar a la biblioteca |
-| `genre.utils.ts`           | Cómo se normalizan los géneros y la lista sin duplicados (`normalizeGenres`, `collectUniqueGenres`)      |
-| `game-sort.utils.ts`, `game-filters.utils.ts` | El orden y los filtros de la biblioteca                                              |
-| `library-import.utils.ts`, `library-export.utils.ts` | El formato de importación y exportación de la biblioteca                      |
+## Sin test todavía
 
-Un primer test de `rating.utils` fijaría los bordes: `clampRating(10.4)` da 10, `clampRating(-1)` da 0 e `isValidRating(null)` es falso.
+`game-status.utils.ts`, `genre.utils.ts`, `insights.utils.ts` y `library-export.utils.ts` no tienen fichero propio. Las notas, los géneros y las etiquetas se prueban a través de [`GameService`](./14-testing-integration.md).
 
 ## Con qué
 
-Lo mínimo es añadir a `angular.json` el target `test` con el builder `@angular-devkit/build-angular:karma`, instalar Karma y Jasmine y crear `tsconfig.spec.json`. Vitest es la otra opción si se quiere un runner sin navegador para estas funciones.
+Vitest, con `vitest.config.mts` y `tsconfig.spec.json`. No pasa por `ng test`: ningún test necesita plantillas.

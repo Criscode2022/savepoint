@@ -19,5 +19,6 @@ Savepoint (formerly GameVault) is a personal video-game library manager. People 
 
 - `npm start` and `npm run build` first run `scripts/set-env.js`, which writes the gitignored files in `src/environments/` from `.env`. Change `.env`, never the generated files, and commit neither.
 - `npm run db:migrate` and `npm run db:refresh-api-schema` act on the database in `DATABASE_URL`. Point it at a Neon test branch, not production, unless the user asks.
-- Checks: `npm run lint`, `npm test`, `npm run build`.
+- Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`), with no secrets.
+- Tests run on Vitest (`npm test`), not `ng test`. A `*.spec.ts` sits beside the file it covers. `neon/migrations.spec.ts` runs every numbered file in `neon/` on PGlite, so a new file is tested on an empty database; never point a test at Neon.
 - `docs/` is the case study that cristiancode.dev publishes: a push to `main` that changes it rebuilds the portfolio. Keep secrets, connection strings and private notes out of it.

@@ -4,38 +4,15 @@ title: Testing · CI
 
 # Testing · CI
 
-No hay ningún workflow que compile o pruebe el código. El único fichero en `.github/workflows` es `portfolio-docs.yml`, que pide al portfolio que se reconstruya cuando cambia `docs/`.
+[`.github/workflows/ci.yml`](https://github.com/Criscode2022/savepoint/actions/workflows/ci.yml) corre en cada push y en cada pull request a `main`. En orden: `npm ci`, el lint, los tipos, los 48 tests y el build de producción.
 
-## Lo que hace de puerta hoy
+No usa secretos. `DATABASE_URL`, `NEON_AUTH_URL` y `RAWG_API_KEY` van vacías, así que nada llega a Neon: los ficheros SQL se prueban en PGlite.
 
-El build de producción. La plataforma de hosting compila cada push a `main` y lo publica en [savepoint.cristiancode.dev](https://savepoint.cristiancode.dev); si no compila, producción sigue con la versión anterior. El lint no forma parte de ese build.
+El otro workflow, `portfolio-docs.yml`, pide al portfolio que se reconstruya cuando cambia `docs/`.
 
-## Un primer workflow
+## Lo que no hace
 
-Sin secretos, con lo que ya existe:
-
-```yaml
-name: CI
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-```
-
-El paso de lint fallaría hoy por los 32 errores (ver [integración](./14-testing-integration.md)); arreglarlos es el paso previo.
+No bloquea la publicación. La plataforma de hosting compila cada push a `main` por su cuenta y lo publica en [savepoint.cristiancode.dev](https://savepoint.cristiancode.dev). Si no compila, producción sigue con la versión anterior; si falla un test, se publica igual y el aviso está en GitHub.
 
 ## El smoke en CI
 

@@ -30,6 +30,7 @@ Savepoint **no** es un monorepo Turborepo: un solo paquete Angular/Ionic.
 |--------|-------------|
 | `npm start` | `set-env` + `ng serve` |
 | `npm run build` | Producción → `dist/videogames-library/browser` |
+| `npm test` / `npm run lint` | Tests (Vitest) y lint |
 | `npm run db:migrate` / `db:seed` | Schema y seed en Neon |
 | `node scripts/browser-check.mjs` | Capturas e2e locales |
 
