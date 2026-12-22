@@ -1,184 +1,73 @@
-# 💎 Savepoint
+# Savepoint
 
-*Formerly GameVault.* Every game you own, play and want — saved in one place. A videogame library manager built with Angular, Ionic and Tailwind CSS on Neon Auth + PostgreSQL, with a deep-navy, dark-blue interface.
+A personal library for the video games you own, play and want. It keeps status, playtime, ratings and tags in one place, and finds any game from the keyboard. It is built for people with a backlog too long for a spreadsheet.
 
-![Angular](https://img.shields.io/badge/Angular-19-DD0031?style=flat-square&logo=angular)
-![Ionic](https://img.shields.io/badge/Ionic-8-3880FF?style=flat-square&logo=ionic)
-![Tailwind](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript)
+**[Live demo](https://savepoint.cristiancode.dev)** (free account needed) · **[Case study](https://cristiancode.dev/featured/savepoint)** · **[Documentation](https://cristiancode.dev/featured/savepoint/docs)**
 
-## ✨ Features
+![The Savepoint library: smart collections on the left, and three games as cover cards with their platform, playtime and status](docs/images/library.jpg)
 
-- 🎛️ **Command Center shell** — sidebar smart collections, top search, mobile tabs
-- ⌘ **Command palette** — jump to games, collections, and actions (`Ctrl/⌘K`)
-- ▶️ **Continue Playing** — resume strip for active titles
-- 📚 **Multi-view library** — grid, list, and shelf (preference persisted)
-- 🔐 **Authentication** — Neon Auth login/register
-- 🔍 **Filters & sort** — platform, year, developer, rating, last played, playtime
-- 💖 **Wishlist** — upcoming titles with release countdown
-- 🏷️ **Tags & saved collections** — personal labels + bookmarkable library views
-- 📥 **Import / export** — JSON import; JSON & Excel export
-- 📈 **Insights** — streaks, completion rate, playtime by platform/genre
-- ✨ **Recommendations** — online picks from your library taste (RAWG, no AI)
-- ⏱️ **Log playtime** — quick session hours on game detail
-- 📊 **Play history** — completed timeline
-- 🎨 **The Save Point** — deep navy, one dark-blue accent, labelled status tones (see `DESIGN.md`)
+## What it does
 
-## 🛠️ Tech Stack
+- **Library** as a grid, a dense list or a shelf of covers, with filters for platform, year, developer, rating, last played and playtime.
+- **Smart collections** that fill themselves: backlog, playing, paused, completed and wishlist. You can also save your own filtered views.
+- **Command palette** with `Ctrl K` or `⌘K`, to jump to a game, a collection or an action.
+- **Wishlist** with a countdown to each release, and one click to move a game into the library when it is out.
+- **Playtime**, logged from a game's page, with a history of what you finished.
+- **Insights:** streaks, completion rate, and hours by platform and genre.
+- **Recommendations** based on your library, from the [RAWG](https://rawg.io) catalog. No AI is involved.
+- **Your data stays yours:** import from JSON, export to JSON or Excel.
 
-- **Frontend**: Angular 19+ (Standalone Components)
-- **UI Framework**: Ionic 8+ 
-- **Styling**: Tailwind CSS 4+
-- **Database**: Neon PostgreSQL
-- **Auth**: Neon Auth
-- **Icons**: Ionicons
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-- Neon PostgreSQL account (for production)
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/videogames-library.git
-cd videogames-library
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Configure environment variables:
-```bash
-cp src/environments/environment.example.ts src/environments/environment.ts
-```
-
-Edit `src/environments/environment.ts` with your Neon credentials:
-```typescript
-export const environment = {
-  production: false,
-  neonDatabaseUrl: 'postgresql://username:password@host/database',
-  neonAuthUrl: 'https://your-neon-auth-endpoint'
-};
-```
-
-4. Run the development server:
-```bash
-npm start
-```
-
-5. Open your browser at `http://localhost:4200`
-
-### Database Setup
-
-1. Create a new project on [Neon](https://neon.tech)
-2. Run the schema file in the Neon SQL Editor:
-```bash
-cat neon/schema.sql | pscale shell your-database main
-```
-
-## 📁 Project Structure
+## How it works
 
 ```
-videogames-library/
-├── src/
-│   ├── app/
-│   │   ├── components/       # Reusable UI components
-│   │   ├── pages/           # Main application pages
-│   │   ├── services/        # API, auth, and data services
-│   │   ├── models/          # TypeScript interfaces
-│   │   └── shared/          # Guards, interceptors, utilities
-│   ├── assets/              # Static assets (images, fonts)
-│   ├── theme/               # Custom CSS variables
-│   ├── styles.scss          # Global styles
-│   └── index.html           # Main HTML file
-├── neon/
-│   └── schema.sql           # Database schema
-├── docs/                    # Documentation
-├── angular.json             # Angular CLI configuration
-├── package.json             # Dependencies
-└── README.md                # This file
+Browser (Angular 19 + Ionic 8)
+    │
+    ├─► Neon Auth          sign-up, sign-in, session
+    │
+    ├─► Neon Data API ──►  Postgres with row-level security
+    │
+    └─► RAWG (optional)    covers and recommendations
 ```
 
-## 🎨 Customization
+There is no server of its own: the app is static files, and the browser talks to Neon directly. A few things worth a look:
 
-### Theme Colors
+- **The database guards each library.** The filter in the app is only a filter. [Row-level security](neon/12_row_level_security.sql) is what keeps one player out of another's games.
+- **Shared lists are add-only.** Any player can add a platform or a studio, but nobody can rename or delete one from the browser.
+- **The rules are pure functions.** Status changes, ratings, countdowns, sorting and import formats live in [`src/app/shared/utils/`](src/app/shared/utils), away from the screens.
 
-All colors are tokens in `src/theme/variables.scss` (the Ionic palette mirrors them in `src/global.scss`):
+## Run it
 
-```scss
-:root {
-  --accent: #2a56e8;        /* Savepoint blue — primary actions */
-  --accent-rgb: 59, 103, 245; /* tint channel for selected / focus states */
-  --bg-base: #070b17;       /* app background */
-  --bg-elevated: #101a2e;   /* cards & panels */
-  --status-playing: #22d3ee;
-}
-```
+You need Node 24 and a [Neon](https://neon.tech) project.
 
-Change the product name in one place: `src/app/shared/brand.ts`.
-
-### Adding New Platforms
-
-Platforms come from the `platforms` table (fallback list in `src/app/models/game.model.ts`). Badge colors are derived from the platform name in `src/app/shared/utils/platform.utils.ts`.
-
-## 🏗️ Building for Production
+1. In the Neon Console, enable **Neon Auth** and the **Data API** for your branch, with the default grants for signed-in users.
+2. In the SQL Editor, run the files `neon/01_create_tables.sql` to `neon/12_row_level_security.sql` in order. Before running the last one, delete its final statement (`ALTER TABLE game_status …`): that table exists only in the original database. Don't skip the rest of the file, because it protects each player's data. Then refresh the schema cache on the Data API page.
+3. Copy the settings, fill in `NEON_AUTH_URL` and `DATABASE_URL` (the Data API address, not a connection string), and start the app:
 
 ```bash
-npm run build
+npm ci
+cp .env.example .env
+npm start                 # http://localhost:4200
 ```
 
-The production build will be in the `dist/videogames-library` directory.
+`RAWG_API_KEY` is optional. It turns on cover search and recommendations, and it ends up in the browser bundle, so use a free key.
 
-## 🔒 Authentication Setup
-
-This app uses Neon Auth. To set it up:
-
-1. Enable Neon Auth in your Neon project dashboard
-2. Configure OAuth providers (Google, GitHub, etc.)
-3. Update the auth service to use your Neon Auth endpoints
-
-## 📱 Mobile Build (Capacitor)
+## Checks
 
 ```bash
-# Add iOS
-npm run ionic:build
-npx cap add ios
-npx cap open ios
-
-# Add Android
-npm run ionic:build
-npx cap add android
-npx cap open android
+npm run build             # production build, in dist/videogames-library/browser
+npm run lint              # reports 32 known errors today
 ```
 
-## 🤝 Contributing
+There are no unit tests yet, and no test workflow. A Playwright script, [`scripts/browser-check.mjs`](scripts/browser-check.mjs), signs in and walks through the main screens. It needs the app running and a Savepoint account, so use one made for testing. The [testing notes](docs/12-testing.md) (in Spanish) say what is covered and what isn't.
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## Stack
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Angular 19 (standalone components, signals) · Ionic 8 · Tailwind CSS 4 · Neon Auth, Data API and Postgres
 
-## 📝 License
+## Documentation
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+The case study is in [`docs/`](docs/README.md), in Spanish. Good places to start: [the overview](docs/01-overview.md), [the architecture](docs/03-architecture.md) and [the data model](docs/07-data-model.md). The visual system is in [DESIGN.md](DESIGN.md).
 
-## 🙏 Acknowledgments
+Coding agents start from [AGENTS.md](AGENTS.md), then [PROJECT.md](PROJECT.md) and [APP.md](APP.md).
 
-- [Angular](https://angular.io/)
-- [Ionic Framework](https://ionicframework.com/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Neon](https://neon.tech/)
-
----
-
-Built with ❤️ and 🎮 by [Your Name]
+Savepoint was called GameVault until October 2026, and some files still use older names.

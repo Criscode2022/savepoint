@@ -1,8 +1,8 @@
 # Savepoint — Videogames Library
 
-Quick Start:
+Quick start, once `.env` is filled in ([README.md](README.md#run-it) has the steps):
 ```bash
-npm install
+npm ci
 npm start
 ```
 
@@ -16,4 +16,4 @@ Open http://localhost:4200
 
 ## Database
 
-Run `neon/schema.sql` in your Neon PostgreSQL console.
+Follow [README.md](README.md#run-it). `neon/schema.sql` is the first, outdated schema: don't use it for a new database.
