@@ -77,3 +77,10 @@ The case study is in [`docs/`](docs/README.md), in Spanish. Good places to start
 Coding agents start from [AGENTS.md](AGENTS.md), then [PROJECT.md](PROJECT.md) and [APP.md](APP.md).
 
 Savepoint was called GameVault until October 2026, and some files still use older names.
+
+## License
+
+The code is under the [MIT License](LICENSE). These parts have their own terms:
+
+- **The game covers** in the screenshot at `docs/images/library.jpg` belong to their publishers and are not covered.
+- **The agent skills** in `.agents/skills/` that come from other projects keep their licenses, MIT or Apache 2.0. [SKILLS.lock.md](SKILLS.lock.md) lists each one, and `.cursor/` and `.claude/` hold copies or links.
